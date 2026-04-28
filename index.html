@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Minutos por Partido</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Gestão de Minutos</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Gestão de Minutos por Partido</h1>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form>
+                    <div class="mb-3">
+                        <label for="partido" class="form-label">Selecionar Partido</label>
+                        <select class="form-select" id="partido">
+                            <option selected>Escolher...</option>
+                            <option value="psd">PSD</option>
+                            <option value="ps">PS</option>
+                            <option value="chega">CHEGA</option>
+                            <option value="il">IL</option>
+                            <option value="be">BE</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="minutos" class="form-label">Minutos</label>
+                        <input type="number" class="form-control" id="minutos" placeholder="Digite os minutos">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Adicionar Minutos</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row mt-5 justify-content-center">
+            <div class="col-md-6 text-center">
+                <h3>Cronômetro de 20 Minutos</h3>
+                <div id="timer" class="display-4">20:00</div>
+                <button id="startTimer" class="btn btn-success mt-3">Iniciar Cronômetro</button>
+                <div id="alert" class="alert alert-danger mt-3" style="display: none;" role="alert">
+                    Tempo esgotado! O cronômetro chegou a zero.
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2>Resumo de Minutos por Partido</h2>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Partido</th>
+                            <th>Minutos Totais</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PSD</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td>PS</td>
+                            <td>95</td>
+                        </tr>
+                        <tr>
+                            <td>CHEGA</td>
+                            <td>80</td>
+                        </tr>
+                        <tr>
+                            <td>IL</td>
+                            <td>60</td>
+                        </tr>
+                        <tr>
+                            <td>BE</td>
+                            <td>45</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let countdown;
+        const timerDisplay = document.getElementById('timer');
+        const startButton = document.getElementById('startTimer');
+        const alertDiv = document.getElementById('alert');
+        const minutosInput = document.getElementById('minutos');
+
+        startButton.addEventListener('click', () => {
+            const minutos = parseInt(minutosInput.value);
+            if (isNaN(minutos) || minutos <= 0) {
+                alert('Por favor, insira um número válido de minutos maior que 0.');
+                return;
+            }
+            let timeLeft = minutos * 60; // minutes in seconds
+            alertDiv.style.display = 'none'; // Hide alert if visible
+            startButton.disabled = true; // Disable button during countdown
+
+            countdown = setInterval(() => {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                timeLeft--;
+
+                if (timeLeft < 0) {
+                    clearInterval(countdown);
+                    timerDisplay.textContent = '00:00';
+                    alertDiv.style.display = 'block'; // Show alert
+                    startButton.disabled = false; // Re-enable button
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
