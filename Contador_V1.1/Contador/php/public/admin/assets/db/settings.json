@@ -1,0 +1,14 @@
+{
+	"colors": {
+		"normal": "#2196f3",
+		"warning": "#ff9800",
+		"danger": "#ff3b3b"
+	},
+	"alerts": {
+		"warningMinutes": 5,
+		"dangerMinutes": 2
+	},
+	"appearance": {
+		"themeMode": "dark"
+	}
+}

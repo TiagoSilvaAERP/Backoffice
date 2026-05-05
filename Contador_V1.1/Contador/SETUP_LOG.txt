@@ -1,0 +1,227 @@
+================================================================================
+PROJETO CONTADOR - SETUP COM DOCKER, PHP 8.3 E SQLITE
+Realizado em: 29 de Abril de 2026
+================================================================================
+
+RESUMO DO TRABALHO REALIZADO:
+=============================
+
+1. ESTRUTURA DO PROJETO ADAPTADA PARA PHP/DOCKER
+   - Criada pasta: php/
+   - Subpastas: php/public, php/src, php/database
+   - Movidas pastas frontend, admin, backend e auth para php/public/
+
+2. DOCKERFILE CRIADO (c:\Users\tiago.silva\Desktop\Trabalhos\Contador\dockerfile)
+   - Base: php:8.3-fpm
+   - Extensões instaladas: PDO, pdo_sqlite
+   - Suporta SQLite para armazenamento de dados
+   - Permissões configuradas para www-data
+
+3. DOCKER-COMPOSE.YML CONFIGURADO
+   - Serviço PHP-FPM na porta 9000
+   - Serviço Nginx na porta 80
+   - Volumes partilhados:
+     * ./php/public => /var/www/html (ficheiros públicos)
+     * ./php/src => /var/www/src (código PHP)
+     * ./php/database => /var/www/database (BD SQLite)
+     * ./.env => /var/www/.env (variáveis ambiente)
+   - Network customizada: contador_network
+
+4. NGINX CONFIGURADO (nginx/nginx.conf)
+   - Roteamento para PHP-FPM via FastCGI
+   - Suporte a ficheiros estáticos (HTML, CSS, JS, etc.)
+   - Fallback para index.php para SPAs
+   - Upstream PHP com conexão ao container PHP
+
+5. FICHEIRO .ENV CRIADO
+   - DB_PATH=/var/www/html/database/database.sqlite
+   - APP_ENV=development
+   - APP_DEBUG=true
+
+6. ENTRY POINT PHP CRIADO (php/public/index.php)
+   O que faz:
+   - Carrega variáveis de ambiente do .env
+   - Configura autoloader para classes em php/src
+   - Garante existência da pasta database
+   - Carrega a classe Database\Connection
+   - Inicializa o esquema SQLite
+   - Delega requisição ao Router
+
+   Caminhos mapeados em Docker:
+   - PUBLIC_DIR = /var/www/html (php/public)
+   - SRC_DIR = /var/www/src (php/src)
+   - DATABASE_DIR = /var/www/database (php/database)
+
+7. ROUTER CRIADO (php/src/Router.php)
+   O que faz:
+   - Interpreta requisições HTTP (GET, POST, PUT, DELETE)
+   - Separa rotas de API (/api/*) de ficheiros estáticos
+   - Mapeia controllers automaticamente:
+     Ex: GET /api/partidos => Controllers\PartidosController->getAll()
+   - Trata ficheiros estáticos com segurança
+   - Retorna JSON em caso de erro
+
+   Funcionalidades:
+   - try_files no nginx redireciona para index.php
+   - Router carrega classes do namespace Controllers\
+   - Suporta routing RESTful: /api/{resource}/{id}
+
+ESTADO ACTUAL:
+==============
+
+✅ Docker containers a funcionar (php e nginx)
+✅ Nginx a servir ficheiros estáticos (testado: /frontend/gestaodetempo.html)
+✅ PHP-FPM a processar requisições
+✅ Volumes correctamente mapeados
+✅ Autoloader de classes funcionando
+
+8. DATABASE CONNECTION CRIADA (php/src/Database/Connection.php)
+   O que faz:
+   - Singleton pattern para uma única conexão PDO
+   - Suporta variáveis de ambiente (DB_PATH)
+   - Método query() com prepared statements (seguro contra SQL injection)
+   - Método init() cria 4 tabelas automaticamente:
+     * partidos (id, nome, abreviacao, logo)
+     * temas (id, titulo, descricao, status, ordem)
+     * utilizadores (id, username, password, role, ativo)
+     * tempos (id, id_partido, id_tema, tempo)
+
+9. PARTIDOS CONTROLLER CRIADO (php/src/Controllers/PartidosController.php)
+   O que faz:
+   - GET /api/partidos -> retorna todos os partidos (JSON)
+   - GET /api/partidos/{id} -> retorna um partido (JSON)
+   - POST /api/partidos -> placeholder (não implementado)
+   - PUT /api/partidos/{id} -> placeholder (não implementado)
+   - DELETE /api/partidos/{id} -> placeholder (não implementado)
+
+10. AUTH CONTROLLER CRIADO (php/src/Controllers/AuthController.php)
+    O que faz:
+    - POST /api/auth/login -> autentica utilizador, inicia sessão
+    - POST /api/auth/logout -> termina sessão
+    - GET /api/auth/me -> retorna dados do utilizador logado
+    - Usa password_verify() para validação segura
+
+11. ROUTER ACTUALIZADO (php/src/Router.php)
+    Melhorias:
+    - Suporta rotas customizadas: /api/auth/login (action = 'login')
+    - Diferencia entre action (metodo) e id (numérico)
+    - POST /api/partidos -> create()
+    - POST /api/auth/login -> login()
+    - GET /api/auth/me -> me()
+    - PUT e PATCH suportados
+
+12. ESTRUTURA DE PASTAS REORGANIZADA
+    Mudanças:
+    - Movida pasta database para raiz do projeto
+    - Volumes actualizados em docker-compose.yml:
+      * ./database => /var/www/database
+    - DB_PATH no .env actualizado para /var/www/database/database.sqlite
+
+13. COMENTÁRIOS ADICIONADOS NO CÓDIGO
+    Ficheiros tocados:
+    - php/public/admin/assets/js/admin.js
+    - php/src/Router.php
+    - php/src/Controllers/AuthController.php
+    - php/src/Controllers/SettingsController.php
+    Objectivo:
+    - Explicar o fluxo entre frontend, router e controllers
+    - Clarificar leitura da API e das settings
+    - Tornar mais fácil continuar a migração do JSON para a SQLite
+
+PASSOS SEGUINTES A REALIZAR:
+=============================
+
+1. Adicionar utilizador de teste na BD
+   - Script PHP para insert de admin
+   - Usar password_hash() para segurança
+
+2. Testar login com credenciais
+   - POST /api/auth/login (admin/admin)
+   - Validar retorno de sessão
+
+3. Implementar POST para outros recursos
+   - POST /api/partidos (criar partido)
+   - POST /api/temas (criar tema)
+
+4. Importar dados de database.json para SQLite
+   - Script de migração PHP
+   - Converter dados existentes
+
+5. Adaptar JavaScript do frontend para consumir APIs
+   - Mudança de ficheiros JSON estáticos para chamadas HTTP
+
+TESTES REALIZADOS:
+==================
+
+✅ docker-compose ps
+   Resultado: 2 containers running (contador_php, contador_nginx)
+
+✅ Teste de ficheiro estático
+   URL: http://localhost/frontend/gestaodetempo.html
+   Resultado: 200 OK (HTML retornado)
+
+✅ Teste de requisição root
+   URL: http://localhost/
+   Resultado: 404 (esperado - rota não implementada ainda)
+
+PROBLEMAS RESOLVIDOS:
+====================
+
+❌ PROBLEMA 1: Volume do PHP apontava para raiz
+   SOLUÇÃO: Volume mudado para ./php/public
+
+❌ PROBLEMA 2: Nginx não usava nginx.conf customizado
+   SOLUÇÃO: Volume mudado para /etc/nginx/conf.d/default.conf
+
+❌ PROBLEMA 3: Nginx.conf tinha directivas não permitidas
+   SOLUÇÃO: Removidas directivas user, worker_processes, events, http
+
+❌ PROBLEMA 4: Router.php não tratava REQUEST_URI undefined
+   SOLUÇÃO: Adicionadas checks para variáveis do $_SERVER
+
+❌ PROBLEMA 5: Permissões de escrita na pasta database
+   SOLUÇÃO: Volume partilhado com permissões adequadas (777)
+
+COMANDOS ÚTEIS:
+===============
+
+# Iniciar aplicação
+docker-compose up -d
+
+# Parar aplicação
+docker-compose down
+
+# Ver logs
+docker-compose logs -f php
+docker-compose logs -f nginx
+
+# Entrar no container PHP
+docker exec -it contador_php bash
+
+# Executar comando no PHP
+docker exec contador_php php -r "echo 'test';"
+
+# Reconstruir imagem
+docker-compose up --build -d
+
+ARQUIVOS CRIADOS/MODIFICADOS:
+=============================
+
+Criados:
+- dockerfile (PHP 8.3-FPM + extensões SQLite)
+- docker-compose.yml (orquestração de serviços)
+- .env (variáveis de ambiente)
+- nginx/nginx.conf (configuração do web server)
+- php/public/index.php (entry point)
+- php/src/Router.php (router HTTP)
+
+Pendentes (próximos passos):
+- php/src/Database/Connection.php
+- php/src/Controllers/PartidosController.php
+- php/src/Controllers/TemasController.php
+- php/src/Controllers/UtilizadoresController.php
+- Script de migração database.json -> SQLite
+
+================================================================================
+FIM DO RELATÓRIO
+================================================================================

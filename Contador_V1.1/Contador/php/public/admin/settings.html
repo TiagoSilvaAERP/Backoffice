@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Backoffice | Configurações</title>
+    <link rel="icon" href="../image/logo.ico">
+    <meta name="robots" content="noindex">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/conf.css">
+</head>
+<body data-page="settings">
+    <div class="admin-app">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark"><i class="bx bxs-dashboard"></i></div>
+                <div>
+                    <h1>Backoffice</h1>
+                    <p>Configurações</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link"><i class="bx bx-grid-alt"></i><span>Visão geral</span></a>
+                <a href="partidos.html" class="nav-link"><i class="bx bx-flag"></i><span>Partidos</span></a>
+                <a href="utilizadores.html" class="nav-link"><i class="bx bx-group"></i><span>Utilizadores</span></a>
+                <a href="temas.html" class="nav-link"><i class="bx bx-book-content"></i><span>Temas</span></a>
+                <a href="tempofala.html" class="nav-link"><i class="bx bx-time-five"></i><span>Tempo de fala</span></a>
+                <a href="settings.html" class="nav-link active"><i class="bx bx-cog"></i><span>Configurações</span></a>
+            </nav>
+
+            <div class="sidebar-card">
+                <p class="mb-1 text-uppercase small text-white-50">Sessão</p>
+                <h2 id="sidebarUserName">Admin</h2>
+                <span class="badge text-bg-light text-primary" id="sidebarUserRole">admin</span>
+            </div>
+        </aside>
+
+        <div class="admin-content">
+            <header class="topbar">
+                <button class="btn btn-outline-light d-lg-none" id="sidebarToggle" type="button"><i class="bx bx-menu"></i></button>
+                <div>
+                    <p class="topbar-kicker mb-1">Painel das Configurações</p>
+                    <h2 class="topbar-title mb-0">Configurações do FrontEnd!</h2>
+                </div>
+                <div class="topbar-actions">
+                    <div class="topbar-user">
+                        <i class="bx bx-user-circle"></i>
+                        <div>
+                            <strong id="topbarUserName">Admin</strong>
+                            <small id="topbarUserRole">role: admin</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-light btn-sm" type="button" id="logoutBtn"><i class="bx bx-log-out"></i> Sair</button>
+                </div>
+            </header>
+
+            <main class="container-fluid py-4 settings-main">
+                <section class="settings-hero">
+                    <div>
+                        <p class="settings-kicker">Ambiente Frontend</p>
+                        <h1 class="settings-main-title">Definições de Aparência e Alertas</h1>
+                        <p class="settings-subtitle">Controla as cores do cronómetro e os limites de aviso para refletir o ritmo da sessão.</p>
+                    </div>
+                    <div class="settings-hero-badges">
+                        <span class="hero-pill"><i class="bx bx-palette"></i> Tema visual</span>
+                        <span class="hero-pill"><i class="bx bx-timer"></i> Alertas de tempo</span>
+                        <span class="hero-pill"><i class="bx bx-save"></i> Guardado em JSON</span>
+                    </div>
+                </section>
+                
+                <div class="success-message" id="successMessage">
+                    <strong>Sucesso:</strong> configurações guardadas com sucesso.
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-section">
+                    <h2 class="settings-section-title"><i class="bx bx-palette"></i> Cores do Cronómetro</h2>
+
+                    <div class="form-group">
+                        <label class="form-label">Cor Normal (Tempo OK)</label>
+                        <div class="color-picker-row">
+                            <input type="color" id="colorNormal" value="#2196f3">
+                            <input type="text" class="color-input" id="colorNormalHex" value="#2196f3">
+                        </div>
+                        <p class="form-help">Cor quando o tempo está normal</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Cor de Aviso (Warning)</label>
+                        <div class="color-picker-row">
+                            <input type="color" id="colorWarning" value="#ff9800">
+                            <input type="text" class="color-input" id="colorWarningHex" value="#ff9800">
+                        </div>
+                        <p class="form-help">Cor quando está a aproximar-se do fim</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Cor de Perigo (Crítico)</label>
+                        <div class="color-picker-row">
+                            <input type="color" id="colorDanger" value="#ff3b3b">
+                            <input type="text" class="color-input" id="colorDangerHex" value="#ff3b3b">
+                        </div>
+                        <p class="form-help">Cor quando o tempo está quase a acabar</p>
+                    </div>
+                    </div>
+
+                    <div class="settings-section">
+                    <h2 class="settings-section-title"><i class="bx bx-time-five"></i> Tempos de Alerta</h2>
+
+                    <div class="form-group">
+                        <label class="form-label">Alerta de Aviso (minutos restantes)</label>
+                        <div class="range-row">
+                            <div class="range-slider">
+                                <input type="range" id="warningTime" min="1" max="10" value="5" step="0.5">
+                            </div>
+                            <div class="range-value" id="warningTimeValue">5 min</div>
+                        </div>
+                        <p class="form-help">Quando ativar o alerta de aviso (cor laranja)</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Alerta de Perigo (minutos restantes)</label>
+                        <div class="range-row">
+                            <div class="range-slider">
+                                <input type="range" id="dangerTime" min="0.5" max="5" value="2" step="0.5">
+                            </div>
+                            <div class="range-value" id="dangerTimeValue">2 min</div>
+                        </div>
+                        <p class="form-help">Quando ativar o alerta de perigo (cor vermelha)</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="themeMode">Fundo do FrontEnd</label>
+                        <select class="form-select" id="themeMode">
+                            <option value="dark">Escuro</option>
+                            <option value="light">Claro</option>
+                        </select>
+                        <p class="form-help">Esta opção afeta apenas o FrontEnd (gestão de tempo).</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h2 class="settings-section-title"><i class="bx bx-show"></i> Pré-visualização</h2>
+                    <div class="preview-container">
+                        <div class="preview-label">Simulação do Cronômetro</div>
+                        <div class="preview-timer" id="previewTimer">05:00</div>
+                        <div class="preview-buttons">
+                            <button class="btn btn-success" onclick="previewMode('normal')">Normal</button>
+                            <button class="btn btn-secondary" onclick="previewMode('warning')">Aviso</button>
+                            <button class="btn btn-secondary" onclick="previewMode('danger')">Perigo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn btn-primary" onclick="saveSettings()"><i class="bx bx-save"></i> Guardar Configurações</button>
+                    <button class="btn btn-outline-secondary" onclick="resetSettings()"><i class="bx bx-reset"></i> Restaurar Padrões</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/conf.js"></script>
+</body>
+</html>

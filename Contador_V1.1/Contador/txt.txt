@@ -1,0 +1,24 @@
+# Reconstruir e subir containers
+docker-compose up --build -d
+
+# Ver logs do nginx para ver requests
+docker-compose logs -f nginx
+
+# Teste básico (espera resposta 200)
+curl -i http://localhost/
+
+# Experimentar o controlador de autenticação
+$body = @{username="admin"; password="admin"} | ConvertTo-Json
+Invoke-WebRequest -Uri "http://localhost/api/auth/login" -Method POST -Body $body -ContentType "application/json" | Select-Object -ExpandProperty Content
+# Se der 401 é porque não tem utilizadores
+
+# Experimentar o controlador dos PartidosController
+Invoke-WebRequest -Uri "http://localhost/api/partidos" -UseBasicParsing | Select-Object -ExpandProperty Content
+# Se der [] é porque está vazio
+
+# Dar reset a base de dados
+docker exec contador_php rm /var/www/database/database.sqlite
+docker-compose restart php
+
+docker-compose logs php | Select-Object -Last 20
+Invoke-WebRequest -Uri "http://localhost/api/partidos" -UseBasicParsing | Select-Object -ExpandProperty Content

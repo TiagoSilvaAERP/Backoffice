@@ -1,0 +1,54 @@
+version: '3.8'  # Versão do formato docker-compose
+
+services:
+  # ===== SERVIÇO PHP =====
+  php:
+    build:
+      context: .              # Localização do Dockerfile (pasta raiz)
+      dockerfile: Dockerfile  # Nome do ficheiro
+    container_name: contador_php  # Nome único do container (facilita comandos)
+    working_dir: /var/www/html   # Diretório de trabalho dentro do container
+    
+    # Volumes = pastas partilhadas entre máquina local e container
+    # Formato: /caminho/local:/caminho/container
+    # Isto permite editar ficheiros no VS Code e ver alterações no container
+    volumes:
+      - ./php/public:/var/www/html
+      - ./php/src:/var/www/src
+      - ./php/database:/var/www/database
+      - ./.env:/var/www/.env
+    
+    # Portas expostas (não usamos, mas fica para debugging)
+    ports:
+      - "9000:9000"
+    
+    # Conecta ao network customizado
+    networks:
+      - contador_network
+
+  # ===== SERVIÇO NGINX (Web Server) =====
+  nginx:
+    image: nginx:latest  # Usa imagem pré-existente (não constrói)
+    container_name: contador_nginx
+    
+    # Portas: 80 é o HTTP padrão
+    ports:
+      - "80:80"
+    
+    # Volume com ficheiros públicos + configuração do nginx
+    volumes:
+      - ./php/public:/var/www/html # Ficheiros HTML/JS/CSS
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf # Configuração do server
+      # Aguarda que o serviço PHP esteja pronto
+    depends_on:
+      - php
+    
+    networks:
+      - contador_network
+
+# ===== NETWORK CUSTOMIZADA =====
+# Permite que os containers se comuniquem entre si
+# nginx consegue aceder a php usando nome "php" como hostname
+networks:
+  contador_network:
+    driver: bridge

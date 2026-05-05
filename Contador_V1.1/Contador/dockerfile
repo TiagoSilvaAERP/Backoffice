@@ -1,0 +1,27 @@
+# Usa imagem base oficial do PHP 8.3 com FPM (FastCGI Process Manager)
+# FPM é mais leve que Apache para uso em containers
+FROM php:8.3-fpm
+
+# Atualiza lista de pacotes e instala dependências para SQLite
+# sqlite3 = command-line tool, libsqlite3-dev = bibliotecas de desenvolvimento
+RUN apt-get update && apt-get install -y \
+    sqlite3 \
+    libsqlite3-dev \
+    # Instala extensões PDO (PHP Data Objects) para acesso a bases de dados
+    # pdo = abstração genérica, pdo_sqlite = driver específico para SQLite
+    && docker-php-ext-install pdo pdo_sqlite \
+    # Remove cache para reduzir tamanho da imagem
+    && rm -rf /var/lib/apt/lists/*
+
+# Define o diretório de trabalho dentro do container
+WORKDIR /var/www/html
+
+# Copia a pasta php do projeto para dentro do container
+COPY php/ .
+
+# Define permissões para que o utilizador www-data possa aceder aos ficheiros
+# Importante para evitar problemas de permissões com ficheiros estáticos
+RUN chown -R www-data:www-data /var/www/html
+
+# Expõe a porta 9000 (padrão do PHP-FPM)
+EXPOSE 9000

@@ -1,0 +1,301 @@
+:root {
+	--conf-surface: #ffffff;
+	--conf-surface-alt: #f8fbff;
+	--conf-text: #10213e;
+	--conf-muted: #5f6d86;
+	--conf-border: rgba(15, 23, 42, 0.08);
+	--conf-accent: #0f7a8a;
+	--conf-accent-soft: rgba(15, 122, 138, 0.12);
+	--conf-shadow: 0 18px 42px rgba(8, 26, 58, 0.1);
+}
+
+body[data-page="settings"] .settings-main {
+	display: grid;
+	gap: 16px;
+}
+
+body[data-page="settings"] .settings-hero {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 18px;
+	background: linear-gradient(135deg, #0d2e4a 0%, #15537b 58%, #1e7d96 100%);
+	border-radius: 22px;
+	padding: 20px;
+	color: #f5fbff;
+	box-shadow: var(--conf-shadow);
+}
+
+body[data-page="settings"] .settings-kicker {
+	margin: 0;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	opacity: 0.8;
+}
+
+body[data-page="settings"] .settings-main-title {
+	margin: 6px 0;
+	font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+	line-height: 1.15;
+}
+
+body[data-page="settings"] .settings-subtitle {
+	margin: 0;
+	max-width: 54ch;
+	font-size: 0.95rem;
+	color: rgba(245, 251, 255, 0.86);
+}
+
+body[data-page="settings"] .settings-hero-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	min-width: 220px;
+}
+
+body[data-page="settings"] .hero-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.16);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+
+body[data-page="settings"] .alert-banner,
+body[data-page="settings"] .success-message,
+body[data-page="settings"] .settings-section {
+	background: var(--conf-surface);
+	border-radius: 20px;
+	border: 1px solid var(--conf-border);
+	box-shadow: var(--conf-shadow);
+}
+
+body[data-page="settings"] .alert-banner {
+	padding: 14px 16px;
+	color: #7a3f02;
+	background: linear-gradient(180deg, #fff7e6, #fff4da);
+	border-color: rgba(245, 158, 11, 0.32);
+}
+
+body[data-page="settings"] .success-message {
+	display: none;
+	padding: 14px 16px;
+	color: #0f5132;
+	background: linear-gradient(180deg, #e9fff4, #dcfce7);
+	border-color: rgba(22, 163, 74, 0.32);
+}
+
+body[data-page="settings"] .success-message.show {
+	display: block;
+}
+
+body[data-page="settings"] .settings-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+body[data-page="settings"] .settings-section {
+	padding: 20px;
+}
+
+body[data-page="settings"] .settings-section-title {
+	margin: 0 0 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 1.06rem;
+	color: var(--conf-text);
+}
+
+body[data-page="settings"] .form-group {
+	padding: 12px;
+	border-radius: 14px;
+	border: 1px solid rgba(15, 23, 42, 0.06);
+	background: var(--conf-surface-alt);
+}
+
+body[data-page="settings"] .form-group + .form-group {
+	margin-top: 10px;
+}
+
+body[data-page="settings"] .form-label {
+	margin-bottom: 8px;
+	font-weight: 700;
+	color: var(--conf-text);
+}
+
+body[data-page="settings"] .form-help {
+	margin: 8px 0 0;
+	font-size: 0.82rem;
+	color: var(--conf-muted);
+}
+
+body[data-page="settings"] .color-picker-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+body[data-page="settings"] input[type="color"] {
+	width: 52px;
+	height: 40px;
+	padding: 4px;
+	border-radius: 10px;
+	border: 1px solid var(--conf-border);
+	background: #fff;
+}
+
+body[data-page="settings"] .color-input {
+	width: 110px;
+	border: 1px solid var(--conf-border);
+	border-radius: 10px;
+	padding: 8px 10px;
+	font-family: Consolas, Monaco, monospace;
+	font-weight: 600;
+}
+
+body[data-page="settings"] .form-select {
+	border: 1px solid var(--conf-border);
+	border-radius: 10px;
+	padding: 8px 10px;
+	font-weight: 600;
+}
+
+body[data-page="settings"] .range-row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 12px;
+}
+
+body[data-page="settings"] .range-value {
+	min-width: 74px;
+	text-align: center;
+	border-radius: 999px;
+	padding: 6px 10px;
+	background: var(--conf-accent-soft);
+	color: var(--conf-accent);
+	font-weight: 700;
+	font-size: 0.85rem;
+}
+
+body[data-page="settings"] .preview-container {
+	border-radius: 18px;
+	border: 1px solid var(--conf-border);
+	background: linear-gradient(160deg, #0f1f3b 0%, #16375b 100%);
+	padding: 18px;
+	color: #f2f8ff;
+	text-align: center;
+}
+
+body[data-page="settings"] .preview-container[data-theme="light"] {
+	background: linear-gradient(160deg, #e9f2ff 0%, #dbe9fa 100%);
+	color: #17385e;
+}
+
+body[data-page="settings"] .preview-container[data-theme="light"] .preview-label {
+	color: rgba(23, 56, 94, 0.72);
+}
+
+body[data-page="settings"] .preview-label {
+	font-size: 0.8rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.74;
+}
+
+body[data-page="settings"] .preview-timer {
+	margin: 10px 0 14px;
+	font-size: clamp(2rem, 7vw, 3.4rem);
+	font-weight: 800;
+	letter-spacing: 0.03em;
+	color: #2196f3;
+	text-shadow: 0 0 20px rgba(33, 150, 243, 0.32);
+}
+
+body[data-page="settings"] .preview-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+}
+
+body[data-page="settings"] .settings-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+body[data-page="settings"] .settings-actions .btn {
+	border-radius: 12px;
+	padding: 10px 16px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+}
+
+@media (max-width: 991.98px) {
+	body[data-page="settings"] .settings-hero {
+		flex-direction: column;
+	}
+
+	body[data-page="settings"] .settings-hero-badges {
+		justify-content: flex-start;
+		min-width: auto;
+	}
+
+	body[data-page="settings"] .settings-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 820px) and (max-height: 620px) {
+	body[data-page="settings"] .settings-main {
+		gap: 10px;
+	}
+
+	body[data-page="settings"] .settings-hero,
+	body[data-page="settings"] .settings-section,
+	body[data-page="settings"] .alert-banner,
+	body[data-page="settings"] .success-message {
+		border-radius: 14px;
+		padding: 12px;
+	}
+
+	body[data-page="settings"] .settings-main-title {
+		font-size: 1.05rem;
+	}
+
+	body[data-page="settings"] .settings-subtitle,
+	body[data-page="settings"] .hero-pill,
+	body[data-page="settings"] .form-help {
+		font-size: 0.76rem;
+	}
+
+	body[data-page="settings"] .settings-section-title {
+		margin-bottom: 8px;
+		font-size: 0.9rem;
+	}
+
+	body[data-page="settings"] .form-group {
+		padding: 8px;
+	}
+
+	body[data-page="settings"] .preview-timer {
+		margin: 6px 0 10px;
+		font-size: 1.8rem;
+	}
+
+	body[data-page="settings"] .settings-actions .btn {
+		font-size: 0.82rem;
+		padding: 8px 12px;
+	}
+}
